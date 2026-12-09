@@ -1,0 +1,16 @@
+# Только PostgreSQL для локальной разработки.
+# Логин и пароль берутся из переменных окружения (в файле их нет).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: library
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
