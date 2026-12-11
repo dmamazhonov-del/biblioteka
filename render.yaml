@@ -20,7 +20,7 @@ services:
       - key: DB_PASSWORD
         fromDatabase: { name: biblioteka-db, property: password }
       - key: CORS_ORIGINS
-        value: https://biblioteka-web.vercel.app,https://biblioteka-web-*.vercel.app,http://localhost:*
+        value: https://biblioteka-web-six.vercel.app,https://biblioteka-web-*.vercel.app,http://localhost:*
       - key: SEED_DEMO
         value: "true"
 
