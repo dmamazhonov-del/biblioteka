@@ -71,7 +71,7 @@ mvn spring-boot:run "-Dspring-boot.run.useTestClasspath=true"
 
 ## Деплой
 
-- **API** — Render.com, файл `render.yaml` в корне репозитория описывает Docker-сервис и бесплатную базу PostgreSQL
+- **API** — Render.com (https://biblioteka-api-fp8q.onrender.com, Swagger: /swagger-ui.html), файл `render.yaml` в корне репозитория описывает Docker-сервис и бесплатную базу PostgreSQL
   (переменные `DB_*` Render подставляет сам). Бесплатный сервер засыпает после 15 минут без запросов и просыпается ~1 минуту.
 - **Веб-интерфейс** — папка `web/` в корне репозитория, статический сайт на Vercel: https://biblioteka-web-six.vercel.app
 
