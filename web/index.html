@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Библиотека — каталог и выдачи</title>
+  <meta name="description" content="Веб-интерфейс к REST API «Библиотека» (Spring Boot): книги, авторы, читатели, выдачи.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23243b35'/%3E%3Cpath d='M9 8h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H9zM23 8h-3a2 2 0 0 0-2 2' fill='none' stroke='%23e9dcc0' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <a class="brand" href="#/books">
+        <span class="brand-mark" aria-hidden="true">Б</span>
+        <span>
+          <strong>Библиотека</strong>
+          <small>REST API · Spring Boot · PostgreSQL</small>
+        </span>
+      </a>
+      <div class="api-status" id="apiStatus" title="Состояние сервера API">
+        <i class="dot"></i><span>Подключение…</span>
+      </div>
+    </div>
+    <nav class="wrap tabs" id="tabs">
+      <a href="#/books" data-route="books">Книги</a>
+      <a href="#/authors" data-route="authors">Авторы</a>
+      <a href="#/readers" data-route="readers">Читатели</a>
+      <a href="#/loans" data-route="loans">Выдачи</a>
+      <a href="#/about" data-route="about">Об API</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="view" aria-live="polite"></main>
+
+  <footer class="wrap foot">
+    <span>Данные хранятся в PostgreSQL на сервере API.</span>
+    <a id="swaggerLink" href="#" target="_blank" rel="noopener">Swagger UI ↗</a>
+  </footer>
+
+  <dialog id="dialog">
+    <form method="dialog" class="dlg" id="dialogForm" novalidate>
+      <header><h2 id="dialogTitle"></h2><button class="x" value="cancel" aria-label="Закрыть">×</button></header>
+      <div id="dialogBody"></div>
+      <p class="form-error" id="dialogError" hidden></p>
+      <footer>
+        <button class="btn ghost" value="cancel" type="submit" formnovalidate>Отмена</button>
+        <button class="btn primary" id="dialogOk" value="ok" type="submit">Сохранить</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

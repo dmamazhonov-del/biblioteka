@@ -72,7 +72,10 @@ public class BookService {
 
     @Transactional
     public BookResponse update(Long id, BookRequest request) {
-        Book book = getBook(id);
+        // Строка книги блокируется так же, как при выдаче/возврате: иначе параллельная выдача
+        // могла бы изменить число экземпляров между подсчётом onLoan и пересчётом availableCopies.
+        Book book = bookRepository.findByIdForUpdate(id)
+                .orElseThrow(() -> new NotFoundException("Книга с id=" + id + " не найдена"));
         if (bookRepository.existsByIsbnAndIdNot(request.isbn(), id)) {           // правило 7
             throw new ConflictException("Книга с ISBN " + request.isbn() + " уже существует");
         }

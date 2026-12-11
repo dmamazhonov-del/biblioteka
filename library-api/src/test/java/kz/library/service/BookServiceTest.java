@@ -56,7 +56,7 @@ class BookServiceTest {
     void update_totalCopiesLessThanOnLoan_throwsBadRequest() {
         Book book = new Book();
         book.setId(1L);
-        when(bookRepository.findById(1L)).thenReturn(Optional.of(book));
+        when(bookRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(book));
         when(authorRepository.findById(5L)).thenReturn(Optional.of(new Author()));
         when(loanRepository.countByBookIdAndReturnDateIsNull(1L)).thenReturn(3L);
 
@@ -73,7 +73,7 @@ class BookServiceTest {
 
         assertThrows(ConflictException.class, () -> bookService.delete(1L));
 
-        verify(bookRepository, never()).delete(any());
+        verify(bookRepository, never()).delete(any(Book.class));
     }
 
     private BookRequest request(String isbn, int totalCopies) {

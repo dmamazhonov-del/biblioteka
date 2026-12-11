@@ -7,6 +7,11 @@ RUN mvn -q clean package -DskipTests
 
 FROM eclipse-temurin:17-jre
 WORKDIR /app
+# Запуск не от root
+RUN useradd --system --uid 1001 app
 COPY --from=build /app/target/*.jar app.jar
+USER app
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# Бесплатные хостинги дают ~512 МБ: ограничиваем кучу долей от доступной памяти контейнера
+ENV JAVA_OPTS="-XX:MaxRAMPercentage=75 -XX:+UseSerialGC -Xss512k"
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar app.jar"]

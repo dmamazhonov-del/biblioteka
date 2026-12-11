@@ -72,6 +72,26 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.CONFLICT, "Нарушение ограничения целостности данных (возможно, дубликат)", request);
     }
 
+    /*
+     * Всё остальное — тоже в едином формате.
+     * Стандартные исключения Spring MVC (405 неверный метод, 404 неизвестный адрес, 415 неверный Content-Type,
+     * 400 отсутствующий обязательный параметр и т.д.) сами знают свой HTTP-статус — сохраняем его.
+     * Непредвиденные ошибки → 500 без внутренних деталей в ответе (подробности — только в лог).
+     */
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorResponse> handleOther(Exception ex, HttpServletRequest request) {
+        if (ex instanceof org.springframework.web.ErrorResponse springError) {
+            HttpStatus status = HttpStatus.resolve(springError.getStatusCode().value());
+            if (status == null) {
+                status = HttpStatus.INTERNAL_SERVER_ERROR;
+            }
+            String detail = springError.getBody().getDetail();
+            return build(status, detail != null ? detail : status.getReasonPhrase(), request);
+        }
+        log.error("Непредвиденная ошибка при обработке {} {}", request.getMethod(), request.getRequestURI(), ex);
+        return build(HttpStatus.INTERNAL_SERVER_ERROR, "Внутренняя ошибка сервера", request);
+    }
+
     private ResponseEntity<ErrorResponse> build(HttpStatus status, String message, HttpServletRequest request) {
         ErrorResponse body = new ErrorResponse(LocalDateTime.now(), status.value(), status.getReasonPhrase(),
                 message, request.getRequestURI());

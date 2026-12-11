@@ -1,0 +1,30 @@
+# Render Blueprint: API (Docker) + бесплатная база PostgreSQL.
+# Развернуть: https://dashboard.render.com/blueprint/new?repo=https://github.com/dmamazhonov-del/biblioteka
+services:
+  - type: web
+    name: biblioteka-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./library-api/Dockerfile
+    dockerContext: ./library-api
+    healthCheckPath: /api/authors
+    envVars:
+      - key: DB_HOST
+        fromDatabase: { name: biblioteka-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: biblioteka-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: biblioteka-db, property: database }
+      - key: DB_USERNAME
+        fromDatabase: { name: biblioteka-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: biblioteka-db, property: password }
+      - key: CORS_ORIGINS
+        value: https://biblioteka-web.vercel.app,https://biblioteka-web-*.vercel.app,http://localhost:*
+      - key: SEED_DEMO
+        value: "true"
+
+databases:
+  - name: biblioteka-db
+    plan: free
+    databaseName: library
